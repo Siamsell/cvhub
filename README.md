@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/sihamsella123/cvhub.git
+git remote add origin https://gitlab.com/siham-sellami/cvhub.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-* [Set up project integrations](https://gitlab.com/sihamsella123/cvhub/-/settings/integrations)
+* [Set up project integrations](https://gitlab.com/siham-sellami/cvhub/-/settings/integrations)
 
 ## Collaborate with your team
 
