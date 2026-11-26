@@ -1,0 +1,28 @@
+{
+    "name": "Student Name",
+    "title": "Software Engineer",
+    "education": [
+        {
+            "degree": "Master in Software Engineering",
+            "institution": "University Name",
+            "year": "2026"
+        }
+    ],
+    "experiences": [
+        {
+            "company": "Company Name",
+            "position": "Intern",
+            "description": "Description of experience"
+        }
+    ],
+    "projects": [
+        {
+            "name": "Project Name",
+            "description": "Project description"
+        }
+    ],
+    "skills": [
+        "Python",
+        "JavaScript"
+    ]
+}

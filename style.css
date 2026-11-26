@@ -1,0 +1,52 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6fa;
+    color: #26344a;
+}
+
+header {
+    background: #244b80;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+#cv-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+    color: #244b80;
+}
+
+.card h4 {
+    margin-bottom: 5px;
+}
+
+.card p,
+.card li {
+    color: #58677b;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+}
