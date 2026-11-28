@@ -1,0 +1,41 @@
+
+image: node:20-alpine
+
+stages:
+  - test
+  - build
+  - deploy
+
+validate-cvs:
+  stage: test
+  script:
+    - npm test
+  artifacts:
+    paths:
+      - cvs/list.json
+
+build-website:
+  stage: build
+  needs:
+    - job: validate-cvs
+      artifacts: true
+  script:
+    - mkdir -p public/cvs
+    - cp index.html style.css app.js public/
+    - cp cvs/list.json cvs/*.json public/cvs/
+  artifacts:
+    paths:
+      - public/
+
+pages:
+  stage: deploy
+  needs:
+    - job: build-website
+      artifacts: true
+  script:
+    - echo "Deploying CVHub to GitLab Pages"
+  artifacts:
+    paths:
+      - public/
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
