@@ -143,14 +143,4 @@ The project is maintained on both platforms:
 - Authentication and user management.
 - Additional profile customization options.
 
-## Author
-
-**Siham Sellami**
-
-Software Engineer | Master's Student in Software Engineering
-
-- GitHub: [@Siamsell](https://github.com/Siamsell)
-- GitLab: [siham-sellami](https://gitlab.com/siham-sellami)
-
----
 
