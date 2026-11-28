@@ -1,93 +1,156 @@
-# CVHub
+# CVHub — Engineer Profiles Platform
 
+<p align="center">
+  <strong>A lightweight web platform for managing and presenting professional CV profiles.</strong>
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/JavaScript-Vanilla-yellow?logo=javascript" />
+  <img src="https://img.shields.io/badge/HTML5-Frontend-orange?logo=html5" />
+  <img src="https://img.shields.io/badge/CSS3-Styling-blue?logo=css3" />
+  <img src="https://img.shields.io/badge/CI%2FCD-GitLab-orange?logo=gitlab" />
+</p>
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Overview
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+**CVHub** is a web application designed to display and organize professional profiles in a structured and accessible format.
 
-## Add your files
+The platform uses JSON files to store professional information, including personal details, education, skills and professional experience.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+It combines a dynamic JavaScript interface, structured data validation and an automated CI/CD pipeline.
 
+## Project Architecture & Workflow
+
+The following diagram provides a complete overview of the CVHub architecture, the responsibility of each file, the application workflow and the CI/CD pipeline.
+
+<p align="center">
+  <img src="cvhub-overview.png" alt="CVHub complete project architecture and workflow" width="100%">
+</p>
+
+## Features
+
+- **Professional Profiles:** Display structured engineer and developer profiles.
+- **JSON-Based Data:** Organize profile information using JSON files.
+- **Dynamic Rendering:** Retrieve and display CV information with JavaScript.
+- **Responsive Interface:** Present professional information through a web interface.
+- **Data Validation:** Check required fields in CV data.
+- **Automated CI/CD:** Automate validation and build preparation using GitLab CI/CD.
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Interface styling |
+| JavaScript | Application logic |
+| JSON | Profile data storage |
+| Node.js | Validation scripts |
+| Git | Version control |
+| GitLab CI/CD | Automated pipeline |
+
+## Project Structure
+
+```text
+CVHub/
+│
+├── .gitlab-ci.yml
+├── index.html
+├── style.css
+├── app.js
+├── validate.js
+├── package.json
+├── README.md
+├── cvhub-overview.png
+│
+└── cvs/
+    ├── list.json
+    ├── template.json
+    └── ... CV profile files
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/siham-sellami/cvhub.git
-git branch -M main
-git push -uf origin main
+
+## Getting Started
+
+### Prerequisites
+
+- Git
+- Node.js
+- A modern web browser
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Siamsell/cvhub.git
 ```
 
-## Integrate with your tools
+Navigate to the project directory:
 
-* [Set up project integrations](https://gitlab.com/siham-sellami/cvhub/-/settings/integrations)
+```bash
+cd cvhub
+```
 
-## Collaborate with your team
+Install dependencies:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+npm install
+```
 
-## Test and Deploy
+Open `index.html` in your browser or use the VS Code Live Server extension.
 
-Use the built-in continuous integration in GitLab.
+## Validation
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+CVHub includes a validation script to check JSON files and required fields.
 
-***
+Run:
 
-# Editing this README
+```bash
+npm test
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+This executes:
 
-## Suggestions for a good README
+```bash
+node validate.js
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## CI/CD Pipeline
 
-## Name
-Choose a self-explaining name for your project.
+The project integrates GitLab CI/CD to automate the development workflow.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+The pipeline consists of three main stages:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+1. **Test:** Validate CV data and check required fields.
+2. **Build:** Prepare the application files for deployment.
+3. **Deploy:** Publish the application using GitLab Pages.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Pipeline configuration is defined in `.gitlab-ci.yml`.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Version Control
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+The project is maintained on both platforms:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- [GitHub Repository](https://github.com/Siamsell/cvhub)
+- [GitLab Repository](https://gitlab.com/siham-sellami/cvhub)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Future Improvements
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- Advanced profile search and filtering.
+- Profile editing interface.
+- PDF CV export.
+- Authentication and user management.
+- Additional profile customization options.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Author
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+**Siham Sellami**
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Software Engineer | Master's Student in Software Engineering
 
-## License
-For open source projects, say how it is licensed.
+- GitHub: [@Siamsell](https://github.com/Siamsell)
+- GitLab: [siham-sellami](https://gitlab.com/siham-sellami)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
+
