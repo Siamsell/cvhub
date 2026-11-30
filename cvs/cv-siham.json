@@ -1,0 +1,43 @@
+
+{
+    "name": "Siham Sellami",
+    "title": "Software Engineer",
+    "education": [
+      {
+        "degree": "Master Génie Logiciel",
+        "institution": "Université M'Hamed Bougara de Boumerdès"
+      },
+      {
+        "degree": "Licence Informatique - Systèmes d'information",
+        "institution": "Université M'Hamed Bougara de Boumerdès"
+      }
+    ],
+   
+"experiences": [
+    {
+      "position": "Stagiaire en développement logiciel",
+      "company": "EPE ANABIB SPA – Unité ALTUMET",
+      "description": "Développement d'une application web de gestion des demandes d'achat. Participation à la gestion des utilisateurs, des rôles, au suivi et à la validation des demandes."
+    },
+    {
+      "position": "Stagiaire en développement backend et bases de données",
+      "company": "Sonatrach – Boumerdès",
+      "period": "Juillet 2025 – Août 2025",
+      "description": "Développement d'une base de données PostgreSQL et du backend d'une application interne existante."
+    }
+  ],
+  
+    "projects": [
+      {
+        "name": "CVHub"
+      }
+    ],
+    "skills": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "GitLab CI/CD",
+      "Python"
+    ]
+  }
+  
