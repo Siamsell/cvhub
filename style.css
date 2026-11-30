@@ -1,42 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
 
 /* =========================================================
-   CVHub — style.css (v2)
-   Direction : annuaire universitaire, fiches imprimées.
+   CVHub — style.css (v3)
+   Direction : hero sombre et net, fiches blanches, un seul accent.
    Compatible avec le DOM généré par app.js :
    .card > h3 (nom), p (titre), h4 + ul (sections), p (compétences)
    ========================================================= */
 
 /* ---------- Tokens ---------- */
 :root {
-    --ink: #17201c;
-    --text: #2e3832;
-    --muted: #6b726d;
-    --paper: #fbfaf7;
-    --page: #f1efe9;
-    --rule: #d8d4c8;
-    --accent: #0f5c57;
-    --accent-hover: #0a4541;
-    --accent-soft: #e3efec;
+    --ink: #0d0f1a;
+    --ink-soft: #1a1d2e;
+    --text: #2a2e40;
+    --muted: #5d6178;
+    --page: #eeedf5;
+    --paper: #ffffff;
+    --line: #dcdbe8;
+    --accent: #3d3df2;
+    --accent-hover: #2e2ed6;
+    --accent-soft: #e7e6fd;
+    --on-dark: #f4f4fb;
+    --on-dark-muted: #a4a7bf;
 
-    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-    --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
 
-    --radius: 6px;
-    --ease: 0.18s ease-out;
+    --radius-sm: 8px;
+    --radius: 16px;
+    --radius-lg: 24px;
+    --ease: 0.2s ease-out;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --ink: #eef1ec;
-        --text: #cfd6cf;
-        --muted: #8e978f;
-        --paper: #161d19;
-        --page: #0f1512;
-        --rule: #2b3630;
-        --accent: #7fc4bb;
-        --accent-hover: #a6d9d2;
-        --accent-soft: #1d2d28;
+        --ink: #f4f4fb;
+        --ink-soft: #e4e5f2;
+        --text: #c9cbdc;
+        --muted: #9296ae;
+        --page: #0a0b13;
+        --paper: #141625;
+        --line: #272a40;
+        --accent: #8b8cff;
+        --accent-hover: #a9aaff;
+        --accent-soft: #1f2140;
+        --on-dark: #0d0f1a;
+        --on-dark-muted: #5d6178;
         color-scheme: dark;
     }
 }
@@ -58,7 +66,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
     color: var(--text);
@@ -72,19 +80,22 @@ header {
     top: 0;
     z-index: 100;
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px 20px;
-    padding: 18px clamp(20px, 6%, 80px);
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
+    padding: 16px clamp(20px, 6%, 80px);
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
 }
 
 header h1 {
-    font-family: var(--font-serif);
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     line-height: 1;
     color: var(--ink);
 }
@@ -97,85 +108,105 @@ header p {
 /* ---------- Main ---------- */
 main {
     flex: 1;
-    width: min(1120px, 92%);
-    margin: 56px auto 32px;
+    width: min(1160px, 92%);
+    margin: 32px auto 40px;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero sombre ---------- */
 .hero {
-    max-width: 760px;
-    margin-bottom: 64px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
+    margin-bottom: 48px;
+    background: var(--ink);
+    color: var(--on-dark);
+    border-radius: var(--radius-lg);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.35;
+    filter: blur(70px);
+    pointer-events: none;
 }
 
 .eyebrow {
-    display: block;
-    margin-bottom: 14px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--accent);
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--on-dark);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
 }
 
 .hero h2 {
+    position: relative;
+    max-width: 16ch;
     margin-bottom: 16px;
-    font-family: var(--font-serif);
-    font-size: clamp(38px, 5.5vw, 60px);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6.5vw, 72px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--on-dark);
 }
 
 .hero > p:not(#cv-count) {
-    max-width: 48ch;
+    position: relative;
+    max-width: 50ch;
     font-size: 17px;
-    color: var(--muted);
+    color: var(--on-dark-muted);
 }
 
 /* ---------- Recherche ---------- */
 .search-area {
     position: relative;
-    margin: 32px 0 16px;
+    max-width: 640px;
+    margin: 32px 0 18px;
 }
 
 .search-area::before {
     content: "";
     position: absolute;
-    left: 16px;
+    left: 20px;
     top: 50%;
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     transform: translateY(-50%);
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b726d' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") center / contain no-repeat;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6178' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") center / contain no-repeat;
     pointer-events: none;
     z-index: 1;
 }
 
 #search-input {
     width: 100%;
-    padding: 15px 18px 15px 48px;
+    padding: 18px 22px 18px 54px;
     font-family: inherit;
     font-size: 16px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    color: #0d0f1a;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 999px;
     outline: none;
-    transition: border-color var(--ease), box-shadow var(--ease);
+    transition: box-shadow var(--ease);
 }
 
 #search-input::placeholder {
-    color: var(--muted);
-}
-
-#search-input:hover {
-    border-color: var(--muted);
+    color: #7a7e96;
 }
 
 #search-input:focus-visible {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    box-shadow: 0 0 0 4px rgba(139, 140, 255, 0.45);
 }
 
 #search-input::-webkit-search-cancel-button {
@@ -184,22 +215,20 @@ main {
 
 /* ---------- Compteur ---------- */
 #cv-count {
+    position: relative;
     margin: 0;
     font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
+    font-weight: 600;
+    color: var(--on-dark-muted);
 }
 
 /* ---------- Titre de section ---------- */
 .section-title {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 28px;
-    font-family: var(--font-serif);
-    font-size: 30px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     color: var(--ink);
 }
 
@@ -211,48 +240,71 @@ main {
     align-items: stretch;
 }
 
-/* ---------- Fiche CV ---------- */
+/* ---------- Fiche ---------- */
 .card {
     display: flex;
     flex-direction: column;
-    padding: 26px 26px 22px;
+    padding: 26px;
     background: var(--paper);
-    border: 1px solid var(--rule);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    transition: border-color var(--ease);
+    animation: card-in 0.5s ease-out both;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+/* Entrée décalée : seul mouvement non déclenché par l'utilisateur */
+.card:nth-child(1) { animation-delay: 0.00s; }
+.card:nth-child(2) { animation-delay: 0.05s; }
+.card:nth-child(3) { animation-delay: 0.10s; }
+.card:nth-child(4) { animation-delay: 0.15s; }
+.card:nth-child(5) { animation-delay: 0.20s; }
+.card:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .card:hover {
-    border-color: var(--muted);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    box-shadow: 0 12px 28px -12px rgba(13, 15, 26, 0.18);
 }
 
 /* Nom */
 .card h3 {
-    margin: 0 0 2px;
-    font-family: var(--font-serif);
-    font-size: 24px;
-    font-weight: 500;
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
     line-height: 1.15;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
-/* Titre / poste */
+/* Titre : pastille */
 .card > p:first-of-type {
-    margin: 0 0 14px;
-    font-size: 14.5px;
-    font-weight: 500;
+    align-self: flex-start;
+    margin: 0 0 18px;
+    padding: 4px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
     color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
 }
 
-/* Sections (Education / Experience / Projects) */
+/* Sections */
 .card h4 {
     margin: 18px 0 8px;
-    padding-top: 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--muted);
-    border-top: 1px solid var(--rule);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 /* Masque les sections vides */
@@ -270,8 +322,8 @@ main {
 
 .card li {
     position: relative;
-    margin-bottom: 8px;
-    padding-left: 14px;
+    margin-bottom: 7px;
+    padding-left: 16px;
     line-height: 1.45;
 }
 
@@ -283,36 +335,37 @@ main {
     content: "";
     position: absolute;
     left: 0;
-    top: 0.6em;
-    width: 5px;
-    height: 5px;
+    top: 0.5em;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--accent);
-    opacity: 0.6;
 }
 
-/* Compétences : toujours en bas de la fiche */
+/* Compétences : en bas de la fiche, bloc teinté */
 .card > p:last-child {
     margin: auto 0 0;
-    padding: 12px 0 0;
-    font-size: 13.5px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 500;
     line-height: 1.55;
-    color: var(--muted);
-    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    background: var(--page);
+    border-radius: var(--radius-sm);
 }
 
 .card ul:last-of-type {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 /* ---------- Message vide ---------- */
 #empty-message {
-    padding: 48px 24px;
+    padding: 56px 24px;
     text-align: center;
-    font-family: var(--font-serif);
-    font-size: 18px;
+    font-weight: 600;
     color: var(--muted);
-    border: 1px dashed var(--rule);
+    background: var(--paper);
+    border: 1px dashed var(--line);
     border-radius: var(--radius);
 }
 
@@ -324,9 +377,9 @@ main {
 footer {
     margin-top: 48px;
     padding: 24px clamp(20px, 6%, 80px);
-    font-size: 13px;
+    font-size: 13.5px;
     color: var(--muted);
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
     background: var(--paper);
 }
 
@@ -338,33 +391,30 @@ footer p {
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
     header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
         padding: 14px 20px;
     }
 
     main {
         width: 92%;
-        margin-top: 32px;
+        margin-top: 20px;
     }
 
     .hero {
-        margin-bottom: 44px;
-        padding-bottom: 32px;
+        margin-bottom: 36px;
+        border-radius: var(--radius);
     }
 
     #search-input {
         font-size: 16px;
-        padding: 14px 16px 14px 46px;
+        padding: 16px 18px 16px 50px;
     }
 
     .card {
-        padding: 22px 20px 18px;
+        padding: 22px 20px;
     }
 
     .section-title {
-        font-size: 26px;
+        font-size: 24px;
     }
 }
 
