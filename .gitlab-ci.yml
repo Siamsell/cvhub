@@ -9,33 +9,31 @@ stages:
 validate-cvs:
   stage: test
   script:
+    - npm install
     - npm test
-  artifacts:
-    paths:
-      - cvs/list.json
 
 build-website:
   stage: build
   needs:
     - job: validate-cvs
-      artifacts: true
   script:
     - mkdir -p public/cvs
     - cp index.html style.css app.js public/
-    - cp cvs/list.json cvs/*.json public/cvs/
+    - cp cvs/*.json public/cvs/
+    - echo "===== CONTENU DE PUBLIC ====="
+    - find public -type f
   artifacts:
     paths:
       - public/
 
-pages:
+create-pages:
   stage: deploy
   needs:
     - job: build-website
       artifacts: true
   script:
     - echo "Deploying CVHub to GitLab Pages"
-  artifacts:
-    paths:
-      - public/
+  pages:
+    publish: public
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
