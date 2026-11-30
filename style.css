@@ -1,44 +1,42 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
 /* =========================================================
-   CVHub — style.css
+   CVHub — style.css (v2)
+   Direction : annuaire universitaire, fiches imprimées.
    Compatible avec le DOM généré par app.js :
-   .card > h3 (nom), p (titre), h4 + ul (Education / Experience / Projects), p (Skills)
+   .card > h3 (nom), p (titre), h4 + ul (sections), p (compétences)
    ========================================================= */
 
 /* ---------- Tokens ---------- */
 :root {
-    --ink: #0e1a2f;
-    --text: #25324a;
-    --muted: #64738b;
-    --paper: #ffffff;
-    --mist: #eef1f7;
-    --line: #dbe1ee;
-    --accent: #1d4ed8;
-    --accent-ink: #0f2f94;
-    --accent-soft: #e8eefd;
+    --ink: #17201c;
+    --text: #2e3832;
+    --muted: #6b726d;
+    --paper: #fbfaf7;
+    --page: #f1efe9;
+    --rule: #d8d4c8;
+    --accent: #0f5c57;
+    --accent-hover: #0a4541;
+    --accent-soft: #e3efec;
 
-    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-    --font-body: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
 
-    --radius-sm: 10px;
-    --radius: 14px;
-    --radius-lg: 22px;
-
-    --ease: 0.2s ease;
+    --radius: 6px;
+    --ease: 0.18s ease-out;
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
-        --ink: #eef2fb;
-        --text: #c6d0e4;
-        --muted: #8b99b3;
-        --paper: #131c2e;
-        --mist: #0b1220;
-        --line: #26324b;
-        --accent: #7ea2ff;
-        --accent-ink: #b4c8ff;
-        --accent-soft: #1a2849;
+    :root:not([data-theme="light"]) {
+        --ink: #eef1ec;
+        --text: #cfd6cf;
+        --muted: #8e978f;
+        --paper: #161d19;
+        --page: #0f1512;
+        --rule: #2b3630;
+        --accent: #7fc4bb;
+        --accent-hover: #a6d9d2;
+        --accent-soft: #1d2d28;
         color-scheme: dark;
     }
 }
@@ -57,15 +55,15 @@ html {
 }
 
 body {
-    font-family: var(--font-body);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
     color: var(--text);
-    background: var(--mist);
+    background: var(--page);
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
 }
 
 /* ---------- Header ---------- */
@@ -75,20 +73,18 @@ header {
     z-index: 100;
     display: flex;
     align-items: baseline;
-    gap: 16px;
     flex-wrap: wrap;
-    padding: 16px 6%;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    gap: 6px 20px;
+    padding: 18px clamp(20px, 6%, 80px);
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
 }
 
 header h1 {
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1;
     color: var(--ink);
 }
@@ -101,79 +97,69 @@ header p {
 /* ---------- Main ---------- */
 main {
     flex: 1;
-    width: min(1180px, 92%);
-    margin: 48px auto 24px;
+    width: min(1120px, 92%);
+    margin: 56px auto 32px;
 }
 
-/* ---------- Hero : la recherche est l'élément central ---------- */
+/* ---------- Hero ---------- */
 .hero {
-    position: relative;
-    padding: 56px clamp(24px, 5vw, 64px);
-    margin-bottom: 56px;
-    background-color: var(--paper);
-    background-image: radial-gradient(var(--line) 1px, transparent 1px);
-    background-size: 22px 22px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+    max-width: 760px;
+    margin-bottom: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
 }
 
 .eyebrow {
-    display: inline-block;
-    padding: 5px 12px;
-    margin-bottom: 20px;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: var(--accent-ink);
-    background: var(--accent-soft);
-    border-radius: 999px;
+    display: block;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
 }
 
 .hero h2 {
-    max-width: 14ch;
-    margin-bottom: 14px;
-    font-family: var(--font-display);
-    font-size: clamp(36px, 6vw, 68px);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    margin-bottom: 16px;
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 5.5vw, 60px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
     color: var(--ink);
 }
 
-.hero p {
-    max-width: 52ch;
+.hero > p:not(#cv-count) {
+    max-width: 48ch;
+    font-size: 17px;
     color: var(--muted);
 }
 
 /* ---------- Recherche ---------- */
 .search-area {
     position: relative;
-    max-width: 680px;
-    margin: 32px 0 14px;
+    margin: 32px 0 16px;
 }
 
 .search-area::before {
     content: "";
     position: absolute;
-    left: 20px;
+    left: 16px;
     top: 50%;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     transform: translateY(-50%);
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364738b' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") center / contain no-repeat;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b726d' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") center / contain no-repeat;
     pointer-events: none;
     z-index: 1;
 }
 
 #search-input {
     width: 100%;
-    padding: 18px 22px 18px 54px;
+    padding: 15px 18px 15px 48px;
     font-family: inherit;
-    font-size: 17px;
+    font-size: 16px;
     color: var(--ink);
     background: var(--paper);
-    border: 2px solid var(--line);
+    border: 1px solid var(--rule);
     border-radius: var(--radius);
     outline: none;
     transition: border-color var(--ease), box-shadow var(--ease);
@@ -181,118 +167,95 @@ main {
 
 #search-input::placeholder {
     color: var(--muted);
-    opacity: 0.8;
 }
 
 #search-input:hover {
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    border-color: var(--muted);
 }
 
 #search-input:focus-visible {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 #search-input::-webkit-search-cancel-button {
     -webkit-appearance: none;
 }
 
-/* ---------- Compteur de résultats ---------- */
+/* ---------- Compteur ---------- */
 #cv-count {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     margin: 0;
     font-size: 14px;
-    font-weight: 600;
-    color: var(--accent-ink);
-}
-
-#cv-count::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+    font-weight: 500;
+    color: var(--muted);
 }
 
 /* ---------- Titre de section ---------- */
 .section-title {
     display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 24px;
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 28px;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     color: var(--ink);
 }
 
-.section-title::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-}
-
-/* ---------- Grille des CV ---------- */
+/* ---------- Grille ---------- */
 #cv-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 20px;
     align-items: stretch;
 }
 
-/* ---------- Carte = fiche CV ---------- */
+/* ---------- Fiche CV ---------- */
 .card {
     display: flex;
     flex-direction: column;
-    padding: 28px 28px 24px;
+    padding: 26px 26px 22px;
     background: var(--paper);
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
+    border: 1px solid var(--rule);
     border-radius: var(--radius);
-    transition: border-color var(--ease), box-shadow var(--ease);
+    transition: border-color var(--ease);
 }
 
 .card:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-    border-left-color: var(--accent);
-    box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 10%, transparent);
+    border-color: var(--muted);
 }
 
 /* Nom */
 .card h3 {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
+    margin: 0 0 2px;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     color: var(--ink);
-    margin: 0 0 4px;
 }
 
 /* Titre / poste */
 .card > p:first-of-type {
-    margin: 0 0 6px;
+    margin: 0 0 14px;
     font-size: 14.5px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--accent);
 }
 
-/* Intitulés de section (Education / Experience / Projects) */
+/* Sections (Education / Experience / Projects) */
 .card h4 {
-    margin: 20px 0 8px;
-    padding-top: 16px;
-    font-size: 13.5px;
+    margin: 18px 0 8px;
+    padding-top: 14px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-    border-top: 1px solid var(--line);
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
 }
 
-/* Masque les sections vides (liste sans éléments) */
+/* Masque les sections vides */
 .card h4:has(+ ul:empty),
 .card ul:empty {
     display: none;
@@ -307,8 +270,8 @@ main {
 
 .card li {
     position: relative;
-    padding-left: 16px;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
+    padding-left: 14px;
     line-height: 1.45;
 }
 
@@ -321,42 +284,35 @@ main {
     position: absolute;
     left: 0;
     top: 0.6em;
-    width: 6px;
-    height: 2px;
-    border-radius: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
     background: var(--accent);
+    opacity: 0.6;
 }
 
-/* Compétences : toujours en bas de la carte */
+/* Compétences : toujours en bas de la fiche */
 .card > p:last-child {
     margin: auto 0 0;
-    padding: 12px 14px;
+    padding: 12px 0 0;
     font-size: 13.5px;
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--accent-ink);
-    background: var(--accent-soft);
-    border-radius: var(--radius-sm);
-}
-
-/* L'espace avant le bloc compétences, même si la carte est courte */
-.card ul + p:last-child,
-.card > p:last-child:not(:first-of-type) {
-    margin-top: auto;
+    line-height: 1.55;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
 }
 
 .card ul:last-of-type {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 /* ---------- Message vide ---------- */
 #empty-message {
-    padding: 48px 32px;
+    padding: 48px 24px;
     text-align: center;
-    font-weight: 500;
+    font-family: var(--font-serif);
+    font-size: 18px;
     color: var(--muted);
-    background: var(--paper);
-    border: 1px dashed var(--line);
+    border: 1px dashed var(--rule);
     border-radius: var(--radius);
 }
 
@@ -366,52 +322,58 @@ main {
 
 /* ---------- Footer ---------- */
 footer {
-    margin-top: 56px;
-    padding: 24px 6%;
-    text-align: center;
+    margin-top: 48px;
+    padding: 24px clamp(20px, 6%, 80px);
     font-size: 13px;
     color: var(--muted);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--rule);
     background: var(--paper);
 }
 
 footer p {
     margin: 0;
+    text-align: center;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
     header {
-        padding: 14px 5%;
         flex-direction: column;
+        align-items: flex-start;
         gap: 4px;
+        padding: 14px 20px;
     }
 
     main {
         width: 92%;
-        margin-top: 28px;
+        margin-top: 32px;
     }
 
     .hero {
-        padding: 32px 20px;
-        margin-bottom: 36px;
+        margin-bottom: 44px;
+        padding-bottom: 32px;
     }
 
     #search-input {
         font-size: 16px;
-        padding: 16px 18px 16px 50px;
+        padding: 14px 16px 14px 46px;
     }
 
     .card {
-        padding: 22px 20px 20px;
+        padding: 22px 20px 18px;
     }
 
     .section-title {
-        font-size: 21px;
+        font-size: 26px;
     }
 }
 
 /* ---------- Accessibilité ---------- */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
