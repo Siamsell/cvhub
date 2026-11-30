@@ -1,52 +1,424 @@
-body {
-    font-family: Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap');
+
+/* =========================================================
+   CVHub — style.css
+   Compatible avec le DOM généré par app.js :
+   .card > h3 (nom), p (titre), h4 + ul (Education / Experience / Projects), p (Skills)
+   ========================================================= */
+
+/* ---------- Tokens ---------- */
+:root {
+    --ink: #0e1a2f;
+    --text: #25324a;
+    --muted: #64738b;
+    --paper: #ffffff;
+    --mist: #eef1f7;
+    --line: #dbe1ee;
+    --accent: #1d4ed8;
+    --accent-ink: #0f2f94;
+    --accent-soft: #e8eefd;
+
+    --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 22px;
+
+    --ease: 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #eef2fb;
+        --text: #c6d0e4;
+        --muted: #8b99b3;
+        --paper: #131c2e;
+        --mist: #0b1220;
+        --line: #26324b;
+        --accent: #7ea2ff;
+        --accent-ink: #b4c8ff;
+        --accent-soft: #1a2849;
+        color-scheme: dark;
+    }
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
     margin: 0;
-    background: #f4f6fa;
-    color: #26344a;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--mist);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
 header {
-    background: #244b80;
-    color: white;
-    text-align: center;
-    padding: 35px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 6%;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
 }
 
+header h1 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+}
+
+header p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ---------- Main ---------- */
 main {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 20px;
+    flex: 1;
+    width: min(1180px, 92%);
+    margin: 48px auto 24px;
 }
 
+/* ---------- Hero : la recherche est l'élément central ---------- */
+.hero {
+    position: relative;
+    padding: 56px clamp(24px, 5vw, 64px);
+    margin-bottom: 56px;
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: 999px;
+}
+
+.hero h2 {
+    max-width: 14ch;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+}
+
+.hero p {
+    max-width: 52ch;
+    color: var(--muted);
+}
+
+/* ---------- Recherche ---------- */
+.search-area {
+    position: relative;
+    max-width: 680px;
+    margin: 32px 0 14px;
+}
+
+.search-area::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364738b' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>") center / contain no-repeat;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#search-input {
+    width: 100%;
+    padding: 18px 22px 18px 54px;
+    font-family: inherit;
+    font-size: 17px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+#search-input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+#search-input:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+
+#search-input:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+#search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+/* ---------- Compteur de résultats ---------- */
+#cv-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+#cv-count::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* ---------- Titre de section ---------- */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+/* ---------- Grille des CV ---------- */
 #cv-container {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 24px;
+    align-items: stretch;
 }
 
+/* ---------- Carte = fiche CV ---------- */
 .card {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000010;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 24px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    transition: border-color var(--ease), box-shadow var(--ease);
 }
 
+.card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    border-left-color: var(--accent);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+/* Nom */
 .card h3 {
-    color: #244b80;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 0 0 4px;
 }
 
+/* Titre / poste */
+.card > p:first-of-type {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+/* Intitulés de section (Education / Experience / Projects) */
 .card h4 {
-    margin-bottom: 5px;
+    margin: 20px 0 8px;
+    padding-top: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
 }
 
-.card p,
+/* Masque les sections vides (liste sans éléments) */
+.card h4:has(+ ul:empty),
+.card ul:empty {
+    display: none;
+}
+
+/* Listes */
+.card ul {
+    list-style: none;
+    font-size: 14.5px;
+    color: var(--text);
+}
+
 .card li {
-    color: #58677b;
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 7px;
+    line-height: 1.45;
 }
 
-@media (max-width: 600px) {
+.card li:last-child {
+    margin-bottom: 0;
+}
+
+.card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+/* Compétences : toujours en bas de la carte */
+.card > p:last-child {
+    margin: auto 0 0;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: var(--radius-sm);
+}
+
+/* L'espace avant le bloc compétences, même si la carte est courte */
+.card ul + p:last-child,
+.card > p:last-child:not(:first-of-type) {
+    margin-top: auto;
+}
+
+.card ul:last-of-type {
+    margin-bottom: 20px;
+}
+
+/* ---------- Message vide ---------- */
+#empty-message {
+    padding: 48px 32px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+}
+
+#empty-message[hidden] {
+    display: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    margin-top: 56px;
+    padding: 24px 6%;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    header {
+        padding: 14px 5%;
+        flex-direction: column;
+        gap: 4px;
+    }
+
     main {
-        padding: 12px;
+        width: 92%;
+        margin-top: 28px;
+    }
+
+    .hero {
+        padding: 32px 20px;
+        margin-bottom: 36px;
+    }
+
+    #search-input {
+        font-size: 16px;
+        padding: 16px 18px 16px 50px;
+    }
+
+    .card {
+        padding: 22px 20px 20px;
+    }
+
+    .section-title {
+        font-size: 21px;
+    }
+}
+
+/* ---------- Accessibilité ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation: none !important;
     }
 }
