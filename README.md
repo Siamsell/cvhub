@@ -302,7 +302,7 @@ node validate.js
 The project is maintained on both platforms:
 
 - **GitHub:** https://github.com/Siamsell/cvhub
-- **GitLab:** https://gitlab.com/siham-sellami/cvhub
+- **GitLab:** https://gitlab.com/sihamsella123/cvhub
 
 
 ---
