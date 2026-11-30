@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CVHub - Découvrez les profils et compétences de nos candidats.">
     <title>CVHub - Student CV Directory</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,12 +18,35 @@
     </header>
 
     <main>
-        <h2>Our Students</h2>
-        <div id="cv-container"></div>
+        <section class="hero">
+            <span class="eyebrow">STUDENT TALENT DIRECTORY</span>
+            <h2>Discover talented students.</h2>
+            <p>Explore profiles, skills, education and professional experiences.</p>
+
+            <div class="search-area">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search by name, title or skill..."
+                    aria-label="Search candidates"
+                >
+            </div>
+
+            <p id="cv-count">Loading candidates...</p>
+        </section>
+
+        <section>
+            <h3 class="section-title">Our Students</h3>
+            <div id="cv-container"></div>
+            <p id="empty-message" hidden>No candidates found.</p>
+        </section>
     </main>
+
+    <footer>
+        <p>© 2026 CVHub — Student CV Directory</p>
+    </footer>
 
     <script src="app.js"></script>
 
 </body>
-
 </html>
