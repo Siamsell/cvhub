@@ -1,0 +1,59 @@
+
+{
+    "name": "Siham Sellami",
+    "title": "Software Engineer",
+    "education": [
+      {
+        "degree": "Master 2 en Génie Logiciel",
+        "institution": "Université M'Hamed Bougara de Boumerdès",
+        "year": "2026 - Present"
+      },
+      {
+        "degree": "Licence Informatique - Systèmes d'Information",
+        "institution": "Université M'Hamed Bougara de Boumerdès",
+        "year": "2022 - 2025"
+      }
+    ],
+    "experiences": [
+      {
+        "company": "EPE ANABIB SPA - Unité ALTUMET",
+        "position": "Stagiaire en développement logiciel",
+        "description": "Développement d'une application web de gestion des demandes d'achat. Participation à la gestion des utilisateurs, des rôles, au suivi et à la validation des demandes."
+      },
+      {
+        "company": "Sonatrach - Boumerdès",
+        "position": "Stagiaire en développement backend et bases de données",
+        "period": "Juillet 2025 - Août 2025",
+        "description": "Développement d'une base de données PostgreSQL et du backend d'une application interne existante."
+      }
+    ],
+    "projects": [
+      {
+        "name": "CVHub",
+        "description": "Application web de gestion et de présentation de CV avec intégration d'une pipeline CI/CD GitLab."
+      },
+      {
+        "name": "Medical Image Synthesis using GANs",
+        "description": "Projet académique de génération d'images médicales CT synthétiques à l'aide de DCGAN et StyleGAN3."
+      },
+      {
+        "name": "Exam Scheduler",
+        "description": "Application de génération et de gestion automatisée des emplois du temps d'examens avec Python, Streamlit et PostgreSQL."
+      }
+    ],
+    "skills": [
+      "Python",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "PostgreSQL",
+      "Git",
+      "GitLab CI/CD",
+      "Flask",
+      "Streamlit",
+      "Machine Learning",
+      "Deep Learning",
+      "GANs"
+    ]
+  }
+  
