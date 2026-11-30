@@ -1,0 +1,60 @@
+{
+    "name": "Rania Gariti",
+    "title": "Software Engineer",
+    "education": [
+      {
+        "degree": "Master Génie Logiciel",
+        "institution": "INIM - Université M'Hamed Bougara de Boumerdès",
+        "year": "2027 (prévu)"
+      },
+      {
+        "degree": "Licence Informatique - Systèmes d'Information",
+        "institution": "INIM - Université M'Hamed Bougara de Boumerdès",
+        "year": "2025"
+      }
+    ],
+    "experiences": [
+      {
+        "company": "GPI Reghaia",
+        "position": "Stagiaire en développement logiciel",
+        "description": "Développement d'une application web de conversion de fichiers Excel en diagrammes avec Django. Initiation aux notions de réseau."
+      }
+    ],
+    "projects": [
+      {
+        "name": "Excel-to-Diagram",
+        "description": "Application Django qui génère des diagrammes à partir de fichiers Excel (réalisée pendant le stage chez GPI Reghaia)."
+      },
+      {
+        "name": "RoadSense",
+        "description": "Détection de dégradations routières avec YOLO (jeu de données RDD2022), application FastAPI + React."
+      },
+      {
+        "name": "SRUU",
+        "description": "Système multi-agents de gestion des urgences en Java/JADE."
+      },
+      {
+        "name": "Pixel Game",
+        "description": "Mini jeu en pixel art développé avec Godot."
+      }
+    ],
+    "skills": [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "JWT",
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Java",
+      "C",
+      "C++",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "FastAPI",
+      "Git",
+      "Grafana",
+      "Machine Learning"
+    ]
+  }
