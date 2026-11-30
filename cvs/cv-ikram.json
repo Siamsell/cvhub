@@ -1,0 +1,30 @@
+{
+  "name": "Ikram Saidani",
+  "title": "Software Engineering",
+ "education": [
+      {
+        "degree": "Master Génie Logiciel",
+        "institution": "Université M'Hamed Bougara de Boumerdès"
+      },
+      {
+        "degree": "Licence Informatique - Systèmes d'information",
+        "institution": "Université M'Hamed Bougara de Boumerdès"
+      }
+    ],
+  "experiences": [
+    {
+      "position": "Stagiaire en programmation Shell sous Linux",
+      "company": "Génie Civil et Bâtiments (GCB) - Boumerdès",
+      "description": "Développement de scripts Bash pour automatiser la sauvegarde, le nettoyage et le traitement de fichiers texte, CSV et JSON. Surveillance des ressources système, des services réseau et des journaux, avec gestion des permissions des fichiers et des utilisateurs."
+    }
+  ],
+  "skills": [
+    "Linux",
+    "Bash",
+    "Shell Scripting",
+    "VirtualBox",
+    "find",
+    "JSON",
+    "CSV"
+  ]
+}
