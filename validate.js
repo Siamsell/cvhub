@@ -2,10 +2,14 @@
 const fs = require("fs");
 const path = require("path");
 
-const cvsDir = path.join(__dirname, "cvs");
+const cvsDir = __dirname;
 
 const files = fs.readdirSync(cvsDir).filter(file =>
-    file.endsWith(".json") && file !== "template.json"
+    file.endsWith(".json") &&
+    file !== "template.json" &&
+    file !== "list.json" &&
+    file !== "package.json" &&
+    file !== "package-lock.json"
 );
 
 let valid = true;
