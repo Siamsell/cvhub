@@ -1,16 +1,16 @@
 {
   "name": "Ikram Saidani",
   "title": "Software Engineering",
-  "formations": [
-    {
-      "degree": "Master 2 en Génie Logiciel",
-      "institution": "Université M'Hamed Bougara de Boumerdès"
-    },
-    {
-      "degree": "Licence Informatique - Systèmes d'information",
-      "institution": "Université M'Hamed Bougara de Boumerdès"
-    }
-  ],
+ "education": [
+      {
+        "degree": "Master Génie Logiciel",
+        "institution": "Université M'Hamed Bougara de Boumerdès"
+      },
+      {
+        "degree": "Licence Informatique - Systèmes d'information",
+        "institution": "Université M'Hamed Bougara de Boumerdès"
+      }
+    ],
   "experiences": [
     {
       "position": "Stagiaire en programmation Shell sous Linux",
