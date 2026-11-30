@@ -1,4 +1,3 @@
-
 const container = document.getElementById("cv-container");
 const searchInput = document.getElementById("search-input");
 const countElement = document.getElementById("cv-count");
@@ -32,8 +31,8 @@ async function loadCVs() {
         displayCVs(allCVs);
 
     } catch (error) {
-        container.textContent = "Unable to load CVs.";
-        countElement.textContent = "Loading error";
+        container.textContent = "Impossible de charger les CV.";
+        countElement.textContent = "Erreur de chargement";
         console.error(error);
     }
 }
@@ -42,7 +41,7 @@ function displayCVs(cvs) {
     container.innerHTML = "";
 
     countElement.textContent =
-        `${cvs.length} candidate${cvs.length !== 1 ? "s" : ""} found`;
+        `${cvs.length} candidat${cvs.length !== 1 ? "s" : ""} trouvé${cvs.length !== 1 ? "s" : ""}`;
 
     emptyMessage.hidden = cvs.length !== 0;
 
@@ -57,7 +56,7 @@ function displayCVs(cvs) {
         title.textContent = cv.title;
 
         const education = document.createElement("h4");
-        education.textContent = "Education";
+        education.textContent = "Formation";
 
         const educationList = document.createElement("ul");
 
@@ -68,7 +67,7 @@ function displayCVs(cvs) {
         });
 
         const experiences = document.createElement("h4");
-        experiences.textContent = "Experience";
+        experiences.textContent = "Expérience";
 
         const experienceList = document.createElement("ul");
 
@@ -79,7 +78,7 @@ function displayCVs(cvs) {
         });
 
         const projects = document.createElement("h4");
-        projects.textContent = "Projects";
+        projects.textContent = "Projets";
 
         const projectList = document.createElement("ul");
 
@@ -90,7 +89,7 @@ function displayCVs(cvs) {
         });
 
         const skills = document.createElement("p");
-        skills.textContent = "Skills: " + (cv.skills || []).join(", ");
+        skills.textContent = "Compétences : " + (cv.skills || []).join(", ");
 
         card.append(
             name,
@@ -108,18 +107,38 @@ function displayCVs(cvs) {
     });
 }
 
+// Met en minuscules et retire les accents : "Génie" → "genie"
+function normalize(text) {
+    return (text || "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+// Rassemble tous les champs cherchables d'un CV dans une seule chaîne
+function buildSearchText(cv) {
+    const parts = [
+        cv.name,
+        cv.title,
+        ...(cv.skills || []),
+        ...(cv.education || []).flatMap(e => [e.degree, e.institution]),
+        ...(cv.experiences || []).flatMap(e => [e.position, e.company]),
+        ...(cv.projects || []).map(p => p.name)
+    ];
+    return normalize(parts.join(" | "));
+}
+
 searchInput.addEventListener("input", () => {
-    const query = searchInput.value.trim().toLowerCase();
+    // Chaque mot doit apparaître quelque part dans la fiche (ordre et champ indifférents)
+    const tokens = normalize(searchInput.value).trim().split(/\s+/).filter(Boolean);
 
-    const filteredCVs = allCVs.filter(cv => {
-        const searchableText = [
-            cv.name,
-            cv.title,
-            ...(cv.skills || [])
-        ].join(" ").toLowerCase();
-
-        return searchableText.includes(query);
-    });
+    const filteredCVs = tokens.length === 0
+        ? allCVs
+        : allCVs.filter(cv => {
+            const text = buildSearchText(cv);
+            return tokens.every(token => text.includes(token));
+        });
 
     displayCVs(filteredCVs);
 });
